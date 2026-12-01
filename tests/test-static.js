@@ -32,6 +32,7 @@ test("interfața afișează separat reportul inițial și reportul rămas",()=>{
 test("opțiunea Susține aplicația este eliminată",()=>{const html=require("fs").readFileSync(require("path").join(__dirname,"../index.html"),"utf8");assert(!html.includes("Susține aplicația"));assert(!html.includes("revolut.me"))});
 test("versiunea de producție este 1.1",()=>{const html=require("fs").readFileSync(require("path").join(__dirname,"../index.html"),"utf8");const sw=require("fs").readFileSync(require("path").join(__dirname,"../service-worker.js"),"utf8");assert(html.includes("v1.1"));assert(sw.includes('APP_VERSION="1.1"'))});
 test("meniul Despre și dialogul sunt disponibile",()=>{const html=require("fs").readFileSync(require("path").join(__dirname,"../index.html"),"utf8");assert(html.includes('id="aboutButton"'));assert(html.includes('id="aboutDialog"'));assert(html.includes("Creată de Florin Săulescu"));assert(html.includes("Datele sunt stocate exclusiv pe acest dispozitiv"))});
+test("secțiunea Despre nu afișează o versiune",()=>{const html=require("fs").readFileSync(require("path").join(__dirname,"../index.html"),"utf8");assert(!html.includes("about-version"));assert(!html.includes("Versiunea 1.0"))});
 console.log(`\n${passed} teste statice trecute.`);
 
 const appSource=require("fs").readFileSync(require("path").join(__dirname,"../js/app.js"),"utf8");
