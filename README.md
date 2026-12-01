@@ -1,4 +1,4 @@
-# Home Office Planner Android PWA v1.0
+# Home Office Planner Android PWA v1.1
 
 Aplicație complet statică, fără backend, conturi sau sincronizare. Fiecare instalare păstrează datele exclusiv în IndexedDB pe dispozitivul respectiv.
 

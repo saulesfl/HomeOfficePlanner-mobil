@@ -50,14 +50,14 @@ function setMode(mode){
 function existingAction(key){if(state.home_office_days.includes(key))return "ho";return state.absences[key]||null}
 function formatDay(key){return new Date(`${key}T12:00:00`).toLocaleDateString("ro-RO",{day:"numeric",month:"long"})}
 async function applyCalendarAction(key,action){
-  const date=new Date(`${key}T12:00:00`),weekend=[0,6].includes(date.getDay()),holiday=Boolean(HOHolidays.romanianHolidays(date.getFullYear())[key]);
+  const date=new Date(`${key}T12:00:00`),weekend=[0,6].includes(date.getDay()),holidayName=HOHolidays.romanianHolidays(date.getFullYear())[key],holiday=Boolean(holidayName);
   const oldAction=existingAction(key);
   if(oldAction){
     const oldHo=oldAction==="ho",oldAbsence=oldHo?null:oldAction;
     state.home_office_days=state.home_office_days.filter(value=>value!==key);delete state.absences[key];undoDelete={key,oldHo,oldAbsence};
     await persistAndRefresh();vibrate([30,45,30]);toastUndo(`${formatDay(key)}: ${actionLabel(oldAction)} a fost șters.`);return
   }
-  if(weekend||holiday){toast(weekend?"Planificarea nu este permisă în weekend.":"Planificarea nu este permisă într-o sărbătoare legală.");return}
+  if(weekend||holiday){toast(holiday?`Planificarea nu este permisă: ${holidayName} este sărbătoare legală.`:"Planificarea nu este permisă în weekend.");return}
   if(action==="ho")state.home_office_days.push(key);else state.absences[key]=action;
   state.home_office_days=[...new Set(state.home_office_days)].sort();await persistAndRefresh();vibrate(30);
   toast(`${formatDay(key)}: ${actionLabel(action)} a fost adăugat.`)
